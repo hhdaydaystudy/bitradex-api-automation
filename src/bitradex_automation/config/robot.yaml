@@ -1,0 +1,37 @@
+# Robot Framework 配置文件
+robot:
+  # 输出目录
+  outputdir: "reports"
+  
+  # 日志级别
+  loglevel: "INFO"
+  
+  # 报告标题
+  reporttitle: "接口自动化测试报告"
+  
+  # 日志标题
+  logtitle: "接口自动化测试日志"
+  
+  # 测试套件名称
+  name: "API自动化测试"
+  
+  # 变量文件
+  variablefile: 
+    - "config/environments.yaml"
+  
+  # 库文件
+  library:
+    - "RequestsLibrary"
+    - "JSONLibrary"
+    - "Collections"
+    - "String"
+    - "OperatingSystem"
+    - "keywords/ApiKeywords.py"
+  
+  # 资源文件
+  resource:
+    - "keywords/common.robot"
+  
+  # 监听器
+  listener:
+    - "allure_robotframework"

@@ -1,0 +1,68 @@
+# 环境配置文件
+environments:
+  test:
+    name: "测试环境"
+    base_url: "https://test-api.example.com"
+    timeout: 30
+    headers:
+      Content-Type: "application/json"
+      User-Agent: "Robot-Framework-API-Test"
+    
+  prod:
+    name: "BitRadeX生产环境"
+    base_url: "https://app.bitradex.mobi"
+    timeout: 60
+    headers:
+      Content-Type: "application/json"
+      Accept: "application/json, text/plain, */*"
+      User-Agent: "BitradeX-Prod 1.1.9(7032);iPhone"
+      app-version-name: "1.1.9"
+      client-lang: "cn"
+      check_agent: "app_traffic"
+      api-version: "1"
+      app-version-code: "7032"
+      app-channel: "ios-prod"
+      app-os: "ios"
+      platform: "USER"
+      client-code: "9F387CCE-760C-4AED-80BB-787B82D2C94D"
+      client-device-name: "iPhone"
+      lang: "cn"
+      accept-language: "zh_CN"
+      platform-account-id: "9"
+      tenant-id: "1"
+      device: "app"
+      host: "app.bitradex.mobi"
+  
+  bitradex_test:
+    name: "BitRadeX测试环境"
+    base_url: "https://app.bitradex-test.com"
+    timeout: 60  # 增加超时时间以处理连接重置
+    headers:
+      Content-Type: "application/json"
+      Accept: "application/json, text/plain, */*"
+      User-Agent: "BitradeX-Test 1.1.9(7032);iPhone"
+      app-version-name: "1.1.9"
+      client-lang: "cn"
+      check_agent: "app_traffic"
+      api-version: "1"
+      app-version-code: "7032"
+      app-channel: "ios-test-flight"
+      app-os: "ios"
+      platform: "USER"
+      client-code: "9F387CCE-760C-4AED-80BB-787B82D2C94D"
+      client-device-name: "iPhone"
+      lang: "cn"
+      accept-language: "zh_CN"
+      platform-account-id: "9"
+      tenant-id: "1"
+      device: "app"
+      host: "app.bitradex-test.com"
+
+# 默认环境
+default_env: "test"
+
+# 通用配置
+common:
+  retry_times: 3
+  retry_interval: 2
+  log_level: "INFO"
